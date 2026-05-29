@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Reporte - EduInspect</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Nuevo Reporte de Inspección</h1>
+            <p>Por favor, complete los detalles a continuación para registrar una nueva inspección.</p>
+        </header>
+
+        <form id="formNuevoReporte">
+            <fieldset>
+                <legend>Información General</legend>
+                <div>
+                    <label for="nombreSolicitante">Nombre del Reportero</label>
+                    <input type="text" id="nombreSolicitante" required placeholder="Ingrese su nombre completo">
+                </div>
+                <div>
+                    <label for="fechaInspeccion">Fecha de Inspección</label>
+                    <input type="date" id="fechaInspeccion" required>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Detalles de Ubicación</legend>
+                <div>
+                    <label for="edificioId">Edificio</label>
+                    <select id="edificioId" required>
+                        <option value="">Cargando edificios...</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="espacioId">Aula / Sección</label>
+                    <select id="espacioId" required disabled>
+                        <option value="">Primero seleccione un edificio...</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Evaluaciones</legend>
+                <div>
+                    <label for="limpieza">Limpieza (1-5)</label>
+                    <select id="limpieza">
+                        <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+                        <option value="4">⭐⭐⭐⭐ Bueno</option>
+                        <option value="3">⭐⭐⭐ Regular</option>
+                        <option value="2">⭐⭐ Deficiente</option>
+                        <option value="1">⭐ Crítico</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="seguridad">Seguridad y Cumplimiento (1-5)</label>
+                    <select id="seguridad">
+                        <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+                        <option value="4">⭐⭐⭐⭐ Bueno</option>
+                        <option value="3">⭐⭐⭐ Regular</option>
+                        <option value="2">⭐⭐ Deficiente</option>
+                        <option value="1">⭐ Crítico</option>
+                    </select>
+                </div>
+                <div>
+                    <label>
+                        <input type="checkbox" id="iluminacion"> Iluminación Funcional
+                    </label>
+                </div>
+                <div>
+                    <label>
+                        <input type="checkbox" id="equipoOperativo"> Equipo Operativo
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Comentarios y Observaciones</legend>
+                <div>
+                    <label for="observaciones">Notas Detalladas</label>
+                    <textarea id="observaciones" rows="4" placeholder="Describa cualquier problema..."></textarea>
+                </div>
+            </fieldset>
+
+            <div class="form-actions">
+                <button type="submit" id="btnGuardarOtro" class="btn-secondary">Guardar y crear otro</button>
+                <button type="submit" id="btnEnviarRegresar" class="btn-primary">Enviar y regresar</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="assets/js/reportes.js"></script>
+    <script src="assets/js/loader.js"></script>
+</body>
+</html>

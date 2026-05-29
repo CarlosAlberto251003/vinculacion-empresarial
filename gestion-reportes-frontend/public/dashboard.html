@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FaciliTrack</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    
+</head>
+<body>
+
+    <main class="layout-sidebar">
+        <aside class="sidebar">
+            <div style="margin-bottom: 20px; padding: 0 15px;">
+                <p style="font-size: 12px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin: 0;">Menú Principal</p>
+            </div>
+            
+            <button class="sidebar-btn active" id="btn-menu-dashboard">
+                📊 Panel de Control
+            </button>
+            <button class="sidebar-btn" id="btn-menu-grafica">
+                📈 Gráfica de Estados
+            </button>
+        </aside>
+
+        <div class="content-area">
+            <header style="margin-bottom: 30px;">
+                <h1 id="titulo-seccion">Panel de Control de Reportes</h1>
+                <p>Monitoreo de mantenimiento escolar y reportes de higiene</p>
+            </header>
+
+            <div id="vista-dashboard">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Total de Reportes</h3>
+                        <p class="number" id="kpi-total">0</p>
+                    </div>
+                    <div class="metric-card" style="border-left: 4px solid #f59e0b;">
+                        <h3>Acciones Pendientes</h3>
+                        <p class="number" id="kpi-pendientes">0</p>
+                    </div>
+                    <div class="metric-card" style="border-left: 4px solid #10b981;">
+                        <h3>Atendidos</h3>
+                        <p class="number" id="kpi-atendidos">0</p>
+                    </div>
+                </div>
+
+                <div class="actions-bar">
+                    <h2>Registros Recientes</h2>
+                    <a href="nuevo-reporte.html" class="btn-nuevo">+ Nuevo Reporte</a>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Reportero</th>
+                                <th>Tipo de Ubicación</th>
+                                <th>Edificio / Aula</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-reportes-body">
+                            <tr>
+                                <td colspan="6" style="text-align: center;">Cargando reportes...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="vista-grafica" style="display: none;">
+                <div class="table-container" style="display: flex; flex-direction: column; align-items: center; max-width: 600px; margin: 0 auto;">
+                    <h2 style="margin: 0 0 20px 0; font-size: 16px; color: var(--text-main); width: 100%; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; text-align: center;">Distribución de Estados</h2>
+                    <div style="position: relative; height: 350px; width: 100%; display: flex; justify-content: center;">
+                        <canvas id="graficaEstados"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/js/loader.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Reporte - FaciliTrack</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .detalle-container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .detalle-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 20px; }
+        .btn-back { color: var(--text-muted); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; margin-bottom: 20px; }
+        .btn-back:hover { color: var(--primary-color); }
+        .badge { padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+        .badge-pendiente { background-color: #fef3c7; color: #d97706; }
+        .badge-atendido { background-color: #d1fae5; color: #059669; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .info-box { background: var(--bg-color); padding: 15px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .info-box label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .info-box p { margin: 5px 0 0 0; font-size: 15px; font-weight: 500; color: var(--text-main); }
+        .eval-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+        .eval-item { display: flex; flex-direction: column; align-items: center; padding: 15px; background: #f8fafc; border-radius: 8px; text-align: center; }
+        .eval-item span { font-size: 24px; margin-bottom: 5px; }
+        .eval-item strong { font-size: 13px; color: var(--text-main); }
+        .actions-footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; }
+    </style>
+</head>
+<body>
+
+    <div class="detalle-container">
+        <a href="dashboard.html" class="btn-back">← Volver al Dashboard</a>
+
+        <div class="detalle-header">
+            <div>
+                <h1 style="margin: 0;">Reporte #<span id="reporte-id">--</span></h1>
+                <p style="margin: 5px 0 0 0; color: var(--text-muted);" id="reporte-fecha">Cargando...</p>
+            </div>
+            <span id="reporte-estado" class="badge badge-pendiente">Cargando...</span>
+        </div>
+
+        <div class="grid-2">
+            <div class="info-box">
+                <label>Solicitante</label>
+                <p id="reporte-solicitante">--</p>
+            </div>
+            <div class="info-box">
+                <label>Ubicación</label>
+                <p id="reporte-ubicacion">--</p>
+            </div>
+        </div>
+
+        <fieldset>
+            <legend>Resultados de Evaluación</legend>
+            <div class="eval-grid" id="evaluacion-container">
+                </div>
+        </fieldset>
+
+        <fieldset style="margin-top: 20px;">
+            <legend>Observaciones Detalladas</legend>
+            <div class="info-box">
+                <p id="reporte-observaciones" style="font-weight: 400; line-height: 1.5; white-space: pre-wrap;">--</p>
+            </div>
+        </fieldset>
+
+        <div class="actions-footer">
+            <button class="btn-primary" id="btn-atender">Marcar como Atendido</button>
+        </div>
+    </div>
+
+    <script src="assets/js/detalle.js"></script>
+    <script src="assets/js/loader.js"></script>
+</body>
+</html>

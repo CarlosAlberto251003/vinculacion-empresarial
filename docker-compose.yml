@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: faciltrack-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: gestion
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./base:/docker-entrypoint-initdb.d
+    command: --default-authentication-plugin=mysql_native_password --lower_case_table_names=1
+
+  api:
+    build: ./gestion-reportes-api
+    container_name: faciltrack-api
+    restart: always
+    ports:
+      - "5050:5050"
+    environment:
+      - DB_HOST=db      
+      - DB_USER=root
+      - DB_PASSWORD=root
+      - DB_NAME=gestion
+    depends_on:
+      - db
+
+  frontend:
+    build: ./gestion-reportes-frontend
+    container_name: faciltrack-frontend
+    restart: always
+    ports:
+      - "8080:3000"  
+    depends_on:
+      - api
